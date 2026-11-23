@@ -71,7 +71,7 @@ for j in candidates_opt[:n_candidates_to_plot]:
     ax_trajectory.plot(E_track.real, E_track.imag, ".-", label=fr"$E_r\approx{E_opt.real:.3f}$")
     ax_trajectory.scatter(E_opt.real, E_opt.imag, marker="x",color = "black", s=90, zorder=5)
 
-output_path = os.path.join(os.path.dirname(__file__),"theta_optimization.xlsx")
+output_path = os.path.join(os.path.dirname(__file__), "Results/Complex Scaling/theta_optimization.xlsx")
 
 df = pd.DataFrame(results, columns=[
     "Optimal theta (rad)",

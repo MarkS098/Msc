@@ -1,7 +1,8 @@
-
+import os
 import numpy as np
 from matplotlib import pyplot as plt
 import dvr_complex_scale
+from rvp import auto_rvp
 
 # Physical constants
 h_bar = 1
@@ -29,6 +30,24 @@ for i, L_test in enumerate(L_grid):
     # At theta = 0, energies should be real
     energies = np.sort(energies.real)
     E_L[i, :] = energies[:n_levels]
+
+output_dir = os.path.join(os.path.dirname(__file__), "rvp_data")
+os.makedirs(output_dir, exist_ok=True)
+
+# Analyze only the positive energy levels (continuum)
+for n in range(n_levels):
+    data = np.column_stack((L_grid, E_L[:,n]))
+    filename = os.path.join(output_dir, f"stabilization_E{n}.txt")
+    np.savetxt(filename, data, fmt = "%.12f")
+    print(f"\nAnalyzing level E_{n}")
+
+    # Automatic plateau detection, Pade fitting and clustering
+    current_dir = os.getcwd()
+    try:
+        os.chdir(output_dir)
+        auto_rvp(input_file=os.path.basename(filename))
+    finally:
+        os.chdir(current_dir)
 
 for j, N_test in enumerate(N_grid):
 
