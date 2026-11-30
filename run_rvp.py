@@ -1,6 +1,4 @@
 """Fit one selected E_n(L) plateau from stabilization_plot.py with Automatic-RVP.
-
-No DVR calculations are performed. On Windows, run this file as a script.
 """
 
 import os
@@ -86,4 +84,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()  # Required for RVP multiprocessing on Windows.
+    main()
